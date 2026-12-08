@@ -7,23 +7,6 @@
           <p class="hero__apoio">{{ hero.apoio }}</p>
           <ProofLine tipo="hero" />
           <p class="hero__horario">{{ hero.horarioCurto }}</p>
-          <div class="hero__acoes">
-            <CtaLink
-              class="hero__cta-principal"
-              cta="whatsapp_mesa"
-              secao="hero"
-              variante="primario"
-              :texto="t('ctaWhatsapp')"
-            />
-            <p class="microtexto hero__micro">{{ hero.microtexto }}</p>
-            <CtaLink
-              class="hero__cta-secundario"
-              cta="maps_como_chegar"
-              secao="hero"
-              variante="secundario"
-              :texto="t('ctaComoChegar')"
-            />
-          </div>
         </div>
       </div>
       <figure class="hero__foto">
@@ -33,6 +16,23 @@
           prioridade
         />
       </figure>
+      <div class="hero__acoes">
+        <CtaLink
+          class="hero__cta-principal"
+          cta="whatsapp_mesa"
+          secao="hero"
+          variante="primario"
+          :texto="t('ctaWhatsapp')"
+        />
+        <p class="microtexto hero__micro">{{ hero.microtexto }}</p>
+        <CtaLink
+          class="hero__cta-secundario"
+          cta="maps_como_chegar"
+          secao="hero"
+          variante="secundario"
+          :texto="t('ctaComoChegar')"
+        />
+      </div>
     </div>
   </section>
 </template>

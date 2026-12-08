@@ -684,7 +684,28 @@ main:focus {
 }
 .hero__grade {
   display: grid;
-  gap: var(--espaco-md);
+  grid-template-areas:
+    'midia'
+    'acoes';
+  row-gap: var(--espaco-md);
+}
+/* Celular: texto em camada sobre a foto, com véu azul-escuro */
+.hero__texto {
+  grid-area: midia;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  padding-bottom: var(--espaco-lg);
+  color: var(--cor-sobre-escuro);
+  text-shadow: 0 1px 12px rgba(8, 26, 48, 0.55);
+}
+.hero__texto .hero__titulo,
+.hero__texto .prova--hero {
+  color: inherit;
+}
+.hero__texto .prova__nota,
+.hero__texto .estrelas {
+  color: var(--cor-acento);
 }
 .hero__titulo {
   font-size: var(--texto-hero);
@@ -723,18 +744,30 @@ main:focus {
   line-height: 1.4;
 }
 .hero__acoes {
-  margin-top: var(--espaco-md);
   display: grid;
   grid-template-columns: 1fr;
 }
 .hero__micro {
   margin-bottom: var(--espaco-sm);
 }
-/* Foto do prato em destaque: no celular ocupa a largura toda, antes do texto */
+/* Foto do prato em destaque: no celular ocupa a largura toda, com o texto por cima */
 .hero__foto {
-  order: -1;
+  grid-area: midia;
+  position: relative;
   margin-inline: calc(var(--espaco-gutter) * -1);
   margin-top: calc(var(--espaco-md) * -1);
+}
+.hero__foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 26, 48, 0.7) 0%, rgba(8, 26, 48, 0) 55%),
+    rgba(8, 26, 48, 0.3);
+  pointer-events: none;
+}
+.hero__acoes {
+  grid-area: acoes;
 }
 .hero__foto img {
   display: block;
@@ -770,12 +803,32 @@ main:focus {
   }
   .hero__grade {
     grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-areas:
+      'texto midia'
+      'acoes midia';
+    align-content: center;
     column-gap: var(--espaco-xxl);
+    row-gap: var(--espaco-lg);
+  }
+  .hero__texto {
+    grid-area: texto;
+    padding-bottom: 0;
+    color: var(--cor-texto);
+    text-shadow: none;
+  }
+  .hero__texto .prova__nota,
+  .hero__texto .estrelas {
+    color: var(--cor-primaria);
+  }
+  .hero__acoes {
+    align-self: start;
   }
   .hero__foto {
-    order: 0;
     margin: 0;
+    align-self: center;
+  }
+  .hero__foto::after {
+    content: none;
   }
   .hero__foto img {
     aspect-ratio: 4 / 5;
