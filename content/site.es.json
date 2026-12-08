@@ -1,0 +1,417 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "empresa": {
+    "nome": "Trapiche das Ostras",
+    "descricao": "Restaurante de mariscos en Ribeirão da Ilha, Florianópolis (SC), sobre el trapiche (muelle) y con vista al mar. Ostras al natural y gratinadas, pescados, aperitivos, porciones y tragos. Desde 2007.",
+    "fundacao": 2007
+  },
+  "schemaType": "Restaurant",
+  "culinaria": [
+    "Mariscos"
+  ],
+  "seo": {
+    "titulo": "Trapiche das Ostras | Ostras en Ribeirão da Ilha, Floripa",
+    "descricao": "Ostras al natural y gratinadas, pescados y mariscos frente al mar en Ribeirão da Ilha, Florianópolis. Nota 4,6 en Google. Escribe por WhatsApp.",
+    "imagemOg": "img/og-trapiche.jpg"
+  },
+  "contato": {
+    "whatsapp": "5548992210671",
+    "telefone": "+55 48 99221-0671",
+    "instagram": "https://www.instagram.com/trapichedasostras/",
+    "mensagensWhatsapp": {
+      "whatsapp_mesa": "¡Hola, Trapiche das Ostras! Llegué por el sitio web y quisiera saber sobre mesa y carta.",
+      "whatsapp_entrega": "¡Hola, Trapiche das Ostras! Llegué por el sitio web y quiero pedir delivery. Mi barrio es [Tapera o Ribeirão da Ilha]. ¿Cuál es el costo de envío?",
+      "whatsapp_festas": "¡Hola, Trapiche das Ostras! Llegué por el sitio web y quiero un presupuesto para una fiesta de fin de año. Tipo: [fiesta de empresa, cena o reunión familiar]. Fecha: [fecha]. Personas: [cuántas]."
+    }
+  },
+  "localizacao": {
+    "endereco": "Rod. Baldicero Filomeno, 11156",
+    "bairro": "Ribeirão da Ilha",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "mapsUrl": "https://www.google.com/maps/place/Trapiche+das+Ostras/@-27.7507632,-48.5604943,17z/data=!3m1!4b1!4m6!3m5!1s0x95272f8af6ec3633:0xc19439231159a724!8m2!3d-27.7507632!4d-48.5604943!16s%2Fg%2F11dxs2pbwf",
+    "geo": {
+      "lat": -27.7507632,
+      "lng": -48.5604943
+    }
+  },
+  "horarios": [
+    {
+      "dias": "Martes a domingo",
+      "diasSemana": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "abre": "11:30"
+    },
+    {
+      "dias": "Lunes",
+      "diasSemana": [
+        1
+      ],
+      "fechado": true
+    }
+  ],
+  "horariosEspeciais": [
+    {
+      "rotulo": "Horario de temporada",
+      "inicio": "2026-12-19",
+      "fim": "2027-01-23",
+      "abre": "11:30",
+      "fecha": "22:00",
+      "textoAntes": "Del {inicio} al {fim}, de {abre} a {fecha}.",
+      "textoDurante": "Hasta el {fim}, de {abre} a {fecha}.",
+      "rotuloRegular": "Fuera de temporada"
+    }
+  ],
+  "faixa": [
+    {
+      "tema": "festas",
+      "texto": "Fiestas de fin de año: reserva tu fecha. Del {inicio} al {fim}, de {abre} a {fecha}.",
+      "exibirAte": "2026-12-18"
+    },
+    {
+      "tema": "festas",
+      "texto": "Hasta el {fim}, de {abre} a {fecha}. Fiestas de fin de año: reserva tu fecha.",
+      "exibirDe": "2026-12-19",
+      "exibirAte": "2026-12-31"
+    },
+    {
+      "tema": "horario",
+      "texto": "Horario de temporada hasta el {fim}: de {abre} a {fecha}.",
+      "exibirDe": "2027-01-01",
+      "exibirAte": "2027-01-23"
+    }
+  ],
+  "hero": {
+    "titulo": "Ostras y mariscos frente al mar en Ribeirão da Ilha",
+    "apoio": "Desde 2007, con vista al mar.",
+    "horarioCurto": "Desde las 11:30",
+    "microtexto": "Consulta por mesa, horario y carta.",
+    "foto": {
+      "src": "img/ostras-trapiche-480.webp",
+      "alt": "Plato de ostras con limón sobre el trapiche, con la bahía al fondo",
+      "largura": 480,
+      "altura": 640
+    }
+  },
+  "servimos": {
+    "titulo": "Qué servimos",
+    "intro": "Ostras, pescados y mariscos, simples y frente al mar. Para precios y lo que hay en el día, consulta por WhatsApp.",
+    "microtexto": "Consulta por la carta.",
+    "grupos": [
+      {
+        "id": "ostras",
+        "titulo": "Ostras",
+        "itens": [
+          {
+            "nome": "Ostras al natural",
+            "descricao": "En general, se sirven crudas, en su propia concha."
+          },
+          {
+            "nome": "Ostras gratinadas",
+            "descricao": "En general, llevan una cobertura y van al horno hasta dorar. Aparecen con frecuencia en las reseñas de Google.",
+            "destaque": true
+          }
+        ],
+        "tambem": "También mencionadas por los clientes: ostras con ajo y aceite.",
+        "citacaoId": "luiza-s"
+      },
+      {
+        "id": "peixes",
+        "titulo": "Pescados y mariscos",
+        "fotos": [
+          {
+            "src": "img/isca-peixe-480.webp",
+            "alt": "Fuente con tiras de pescado empanizado, limón, arroz y papas fritas, con un bol de pirão al lado",
+            "largura": 480,
+            "altura": 640,
+            "legenda": "Isca de pescado empanizada"
+          },
+          {
+            "src": "img/peixe-grelhado-513.webp",
+            "alt": "Fuente con filetes de pescado dorados, limón y verduras en conserva; al lado, boles de pirão, papas fritas y arroz",
+            "largura": 513,
+            "altura": 640,
+            "legenda": "Filete de pescado, pirão, arroz y papas fritas"
+          },
+          {
+            "src": "img/file-milanesa-camarao-485.webp",
+            "alt": "Fuente con tres filetes a la milanesa cubiertos de camarones, junto a arroz, papas fritas, ensalada de lechuga y tomate y pirão",
+            "largura": 485,
+            "altura": 640,
+            "legenda": "Filete a la milanesa con camarones"
+          },
+          {
+            "src": "img/arroz-frutos-do-mar-480.webp",
+            "alt": "Fuente ovalada de arroz con camarones enteros y mejillones en su concha",
+            "largura": 480,
+            "altura": 640,
+            "legenda": "Arroz con camarones y mejillones"
+          },
+          {
+            "src": "img/camarao-salteado-485.webp",
+            "alt": "Fuente de camarones salteados con condimento tostado y dos rodajas de limón",
+            "largura": 485,
+            "altura": 640,
+            "legenda": "Camarones salteados"
+          },
+          {
+            "src": "img/camarao-empanado-361.webp",
+            "alt": "Fuente de camarones empanizados con un pote de salsa rosada",
+            "largura": 361,
+            "altura": 481,
+            "legenda": "Camarones empanizados"
+          }
+        ],
+        "tambem": "También mencionados por los clientes: róbalo a la parrilla con pirão y lenguado.",
+        "citacaoId": "nereide-m"
+      },
+      {
+        "id": "petiscos",
+        "titulo": "Aperitivos, porciones y tragos",
+        "texto": "Aperitivos y porciones para compartir, y tragos para acompañar la vista al mar."
+      }
+    ]
+  },
+  "avaliacoes": {
+    "titulo": "Nota 4,6 en Google y Tripadvisor",
+    "linkTexto": "Ver reseñas en Google",
+    "notas": [
+      {
+        "plataforma": "Google",
+        "nota": 4.6,
+        "total": 650,
+        "dataConsulta": "2026-12-08",
+        "url": "https://www.google.com/maps/place/Trapiche+das+Ostras/@-27.7507632,-48.5604943,17z/data=!3m1!4b1!4m6!3m5!1s0x95272f8af6ec3633:0xc19439231159a724!8m2!3d-27.7507632!4d-48.5604943!16s%2Fg%2F11dxs2pbwf"
+      },
+      {
+        "plataforma": "Tripadvisor",
+        "nota": 4.6,
+        "total": 40,
+        "dataConsulta": "2026-12-08",
+        "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html"
+      }
+    ],
+    "citacoes": [
+      {
+        "id": "bruna-l",
+        "autor": "Bruna L.",
+        "plataforma": "Google",
+        "data": "2026-11",
+        "dataAproximada": true,
+        "url": "https://www.google.com/maps/place/Trapiche+das+Ostras/@-27.7507632,-48.5604943,17z/data=!3m1!4b1!4m6!3m5!1s0x95272f8af6ec3633:0xc19439231159a724!8m2!3d-27.7507632!4d-48.5604943!16s%2Fg%2F11dxs2pbwf",
+        "idioma": "pt-BR",
+        "texto": "Adorei o tempero das ostras gratinadas e da com alho e óleo , muito frescas e bem temperadas , valores justos , lugar pitoresco e tranquilo no Ribeirão da ilha [...]",
+        "traducao": "Me encantó el sazón de las ostras gratinadas y de las de ajo y aceite, muy frescas y bien sazonadas, precios justos, lugar pintoresco y tranquilo en Ribeirão da Ilha [...]"
+      },
+      {
+        "id": "ana-paula-c",
+        "autor": "Ana Paula C.",
+        "plataforma": "Tripadvisor",
+        "data": "2019-07",
+        "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+        "idioma": "pt-BR",
+        "texto": "[...] Sem contar que o Ribeirão da ilha é um lugar sensacional. Em Floripa esse passeio é imperdível. Valor justo e comida caseira. Amo!",
+        "traducao": "[...] Sin contar que Ribeirão da Ilha es un lugar sensacional. En Floripa este paseo es imperdible. Precio justo y comida casera. ¡Me encanta!"
+      },
+      {
+        "id": "viviane",
+        "autor": "Viviane",
+        "plataforma": "Tripadvisor",
+        "data": "2019-09",
+        "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+        "idioma": "pt-BR",
+        "texto": "O lugar e lindo e a comida mto gostosa. Valor justo.",
+        "traducao": "El lugar es lindo y la comida muy rica. Precio justo."
+      },
+      {
+        "id": "luiza-s",
+        "autor": "Luiza S.",
+        "plataforma": "Tripadvisor",
+        "data": "2023-04",
+        "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+        "idioma": "pt-BR",
+        "texto": "Nunca havia comido ostras frescas, mas fui positivamente surpreendida (principalmente pelas ostras gratinadas).",
+        "traducao": "Nunca había comido ostras frescas, pero me sorprendí gratamente (sobre todo con las ostras gratinadas)."
+      },
+      {
+        "id": "nereide-m",
+        "autor": "Nereide M.",
+        "plataforma": "Tripadvisor",
+        "data": "2023-04",
+        "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+        "idioma": "pt-BR",
+        "texto": "Robalo grelhado com molho de camarão e pirão de peixe! Maravilhoso!!!",
+        "traducao": "¡Róbalo a la parrilla con salsa de camarones y pirão de pescado! ¡Maravilloso!"
+      }
+    ]
+  },
+  "eventos": {
+    "exibirAte": "2026-12-31",
+    "titulo": "Fiestas de fin de año frente al mar",
+    "convite": "Celebra el fin de año en Trapiche das Ostras, con vista al mar.",
+    "tipos": [
+      "Fiestas de empresa",
+      "Cenas especiales",
+      "Reuniones familiares",
+      "Celebraciones de fin de año"
+    ],
+    "horarioAntes": "Del {inicio} al {fim}, el horario es de {abre} a {fecha}.",
+    "horarioDurante": "Hasta el {fim}, el horario es de {abre} a {fecha}.",
+    "chamada": "¡Reserva tu fecha!",
+    "cta": "Pedir presupuesto para la fiesta",
+    "microtexto": "Información y presupuestos por WhatsApp. El mensaje ya trae tipo de fiesta, fecha y cantidad de personas para que lo completes antes de enviar."
+  },
+  "entrega": {
+    "titulo": "Delivery en Tapera y Ribeirão da Ilha",
+    "linhas": [
+      "¡El sabor del mar ahora llega hasta ti!",
+      "Pide por WhatsApp o por iFood.",
+      "Consulta el costo de envío."
+    ],
+    "cta": "Pedir delivery por WhatsApp",
+    "microtexto": "El mensaje ya pregunta el costo. Solo completa tu barrio."
+  },
+  "visita": {
+    "titulo": "Horario y cómo llegar",
+    "tituloHorario": "Horario",
+    "tituloComoChegar": "Cómo llegar"
+  },
+  "faq": [
+    {
+      "id": "horario",
+      "pergunta": "¿Cuál es el horario de Trapiche das Ostras?",
+      "resposta": "Fuera de temporada, Trapiche das Ostras abre de martes a domingo, desde las 11:30, y cierra los lunes. En temporada, del 19 de diciembre de 2026 al 23 de enero de 2027, el horario es de 11:30 a 22:00. Para feriados y fechas especiales, consulta por WhatsApp.",
+      "exibirAte": "2027-01-23",
+      "acao": {
+        "cta": "whatsapp_mesa",
+        "texto": "Preguntar por WhatsApp"
+      }
+    },
+    {
+      "id": "horario",
+      "pergunta": "¿Cuál es el horario de Trapiche das Ostras?",
+      "resposta": "Trapiche das Ostras abre de martes a domingo, desde las 11:30, y cierra los lunes. Para feriados y fechas especiales, consulta por WhatsApp.",
+      "exibirDe": "2027-01-24",
+      "acao": {
+        "cta": "whatsapp_mesa",
+        "texto": "Preguntar por WhatsApp"
+      }
+    },
+    {
+      "id": "reserva",
+      "pergunta": "¿Necesito reservar mesa en Trapiche das Ostras?",
+      "resposta": "Escribe por WhatsApp, +55 48 99221-0671, y consulta por mesa antes de venir.",
+      "acao": {
+        "cta": "whatsapp_mesa",
+        "texto": "Escribir por WhatsApp"
+      }
+    },
+    {
+      "id": "preco",
+      "pergunta": "¿Cuánto cuesta comer en Trapiche das Ostras?",
+      "resposta": "Los precios no están publicados en el sitio; consulta por la carta en WhatsApp. En las reseñas, los clientes hablan de precios justos (Bruna L., en Google, alrededor de nov. de 2026, y Viviane, en Tripadvisor, sep. de 2019).",
+      "acao": {
+        "cta": "whatsapp_mesa",
+        "texto": "Preguntar por la carta"
+      }
+    },
+    {
+      "id": "onde-fica",
+      "pergunta": "¿Dónde queda Trapiche das Ostras?",
+      "resposta": "En Ribeirão da Ilha, Florianópolis (SC), sobre el trapiche (muelle), con vista al mar. La dirección completa está en la sección Cómo llegar; toca Cómo llegar para abrir la ruta en Google Maps.",
+      "acao": {
+        "cta": "maps_como_chegar",
+        "texto": "Cómo llegar"
+      }
+    },
+    {
+      "id": "entrega",
+      "pergunta": "¿Trapiche das Ostras hace delivery?",
+      "resposta": "Sí, en los barrios Tapera y Ribeirão da Ilha, con pedidos por WhatsApp o por iFood. Consulta el costo de envío por WhatsApp, +55 48 99221-0671.",
+      "acao": {
+        "cta": "whatsapp_entrega",
+        "texto": "Pedir delivery por WhatsApp"
+      }
+    },
+    {
+      "id": "festas",
+      "pergunta": "¿Trapiche das Ostras organiza fiestas de fin de año y de empresa?",
+      "resposta": "Sí: fiestas de empresa, cenas especiales, reuniones familiares y celebraciones de fin de año, frente al mar. Información y presupuestos por WhatsApp, +55 48 99221-0671. ¡Reserva tu fecha!",
+      "exibirAte": "2026-12-31",
+      "acao": {
+        "cta": "whatsapp_festas",
+        "texto": "Pedir presupuesto para la fiesta"
+      }
+    }
+  ],
+  "ctaFinal": {
+    "titulo": "¡Te esperamos!",
+    "texto": "En nuestro trapiche, en Ribeirão da Ilha, Florianópolis.",
+    "horarioCurto": "Desde las 11:30"
+  },
+  "privacidade": {
+    "descricao": "Cómo este sitio de Trapiche das Ostras trata los datos, las cookies de medición y los enlaces a WhatsApp, Google Maps e Instagram.",
+    "atualizadoEm": "2026-12-08",
+    "avisoDemonstracao": "Esta es una versión de demostración del sitio de Trapiche das Ostras. El texto de esta página será revisado y completado con los datos del responsable antes de la publicación."
+  },
+  "avisoPrevia": "Vista previa no oficial, en aprobación por Trapiche das Ostras.",
+  "etichette": {
+    "pularConteudo": "Saltar al contenido",
+    "faixaAria": "Aviso de temporada",
+    "menu": "Menú",
+    "menuAria": "Navegación principal",
+    "navPratos": "Platos",
+    "navAvaliacoes": "Reseñas",
+    "navFestas": "Fiestas",
+    "navEntrega": "Delivery",
+    "navHorario": "Horario",
+    "navPerguntas": "Preguntas",
+    "idiomaAria": "Elegir idioma",
+    "ctaWhatsapp": "Escribir por WhatsApp",
+    "ctaComoChegar": "Cómo llegar",
+    "novaAba": "(se abre en una pestaña nueva)",
+    "barraAria": "Acciones rápidas",
+    "barraWhatsapp": "WhatsApp",
+    "barraComoChegar": "Cómo llegar",
+    "horarioRegular": "{dias}, desde las {abre}",
+    "provaHero": "{total} reseñas en {plataforma}",
+    "provaCurta": "{nota} en {plataforma}",
+    "notaTotal": "{total} reseñas",
+    "notasContagem": "Conteo al {data}",
+    "citacaoOriginal": "Reseña original en portugués",
+    "citacaoTraducao": "Traducción libre",
+    "citacaoCerca": "alrededor de {data}",
+    "copiarEndereco": "Copiar dirección",
+    "enderecoCopiado": "Dirección copiada",
+    "faqTitulo": "Preguntas frecuentes",
+    "instagram": "Ver en Instagram",
+    "rodapeEndereco": "Dirección",
+    "rodapeContato": "Teléfono y WhatsApp",
+    "rodapeHorario": "Horario",
+    "rodapeIdiomas": "Idioma del sitio",
+    "rodapeDesde": "Del mar a tu mesa. Desde {ano}.",
+    "privacidade": "Privacidad",
+    "cookieAria": "Aviso sobre cookies",
+    "cookieTexto": "Usamos cookies de medición de Google Analytics solo si las aceptas, para entender cómo se usa el sitio.",
+    "cookieAceitar": "Aceptar",
+    "cookieRecusar": "Rechazar",
+    "privacidadeTitulo": "Privacidad y cookies",
+    "privacidadeIntro": "Esta página explica, de forma simple, qué datos usa el sitio de {empresa} y para qué, de acuerdo con la Ley General de Protección de Datos de Brasil (LGPD, Ley n.º 13.709/2018).",
+    "privacidadeDadosTitulo": "Qué recoge el sitio",
+    "privacidadeDados": "El sitio no tiene formulario ni registro y no pide tus datos. Los botones de WhatsApp abren una conversación con el restaurante con un mensaje listo, que puedes editar o borrar antes de enviar; lo que envíes sigue las reglas de WhatsApp. Los enlaces de Cómo llegar y de Instagram abren Google Maps e Instagram, que tienen políticas de privacidad propias.",
+    "privacidadeCookiesTitulo": "Cookies de medición",
+    "privacidadeCookies": "En esta versión de demostración, ninguna herramienta de medición está activa. Si el sitio se publica con Google Analytics, solo se activará después de que toques Aceptar en el aviso de cookies; si tocas Rechazar, no se guarda ninguna cookie de medición. Para cambiar tu elección, borra los datos de este sitio en tu navegador.",
+    "privacidadeDireitosTitulo": "Tus derechos",
+    "privacidadeDireitos": "La LGPD garantiza, entre otros, el derecho a saber qué datos tuyos se tratan, a corregirlos y a pedir su eliminación. Para solicitudes sobre datos enviados al restaurante, escribe por WhatsApp al +55 48 99221-0671.",
+    "privacidadeResponsavelTitulo": "Contacto del restaurante",
+    "privacidadeVoltar": "Volver a la página de inicio",
+    "horarioFechado": "{dias}: cerrado",
+    "privacidadeAtualizadaEm": "Actualizada el {data}"
+  }
+}

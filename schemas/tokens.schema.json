@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design tokens",
+  "type": "object",
+  "required": ["cores", "tipografia", "espacamento", "raios", "sombras"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "cores": {
+      "type": "object",
+      "required": [
+        "primaria",
+        "primariaTexto",
+        "secundaria",
+        "fundo",
+        "superficie",
+        "texto",
+        "textoSuave",
+        "sucesso",
+        "alerta"
+      ],
+      "additionalProperties": {
+        "$ref": "#/definitions/cor"
+      },
+      "properties": {
+        "primaria": {
+          "$ref": "#/definitions/cor"
+        },
+        "primariaTexto": {
+          "$ref": "#/definitions/cor"
+        },
+        "secundaria": {
+          "$ref": "#/definitions/cor"
+        },
+        "fundo": {
+          "$ref": "#/definitions/cor"
+        },
+        "superficie": {
+          "$ref": "#/definitions/cor"
+        },
+        "texto": {
+          "$ref": "#/definitions/cor"
+        },
+        "textoSuave": {
+          "$ref": "#/definitions/cor"
+        },
+        "sucesso": {
+          "$ref": "#/definitions/cor"
+        },
+        "alerta": {
+          "$ref": "#/definitions/cor"
+        }
+      }
+    },
+    "tipografia": {
+      "type": "object",
+      "required": ["familiaTitulos", "familiaCorpo", "escala"],
+      "properties": {
+        "familiaTitulos": {
+          "type": "string"
+        },
+        "familiaCorpo": {
+          "type": "string"
+        },
+        "escala": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "espacamento": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "raios": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "sombras": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "cor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  }
+}

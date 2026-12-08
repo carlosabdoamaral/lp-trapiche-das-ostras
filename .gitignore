@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.remember/
+playwright-report/
+test-results/
+.lighthouseci/
+*.log
+src/styles/tokens.css
+.vite-ssg-temp/
+entregaveis/comercial/
+briefing/privado/
+
+# Pesquisa e briefing (dados de terceiros e originais do cliente): só local
+briefing/
+.env*
+.claude/settings.local.json

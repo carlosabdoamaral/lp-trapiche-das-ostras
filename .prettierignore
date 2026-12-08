@@ -1,0 +1,7 @@
+prompts/
+.remember/
+.claude/
+dist/
+package-lock.json
+.lighthouseci/
+src/styles/tokens.css

@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Brief do cliente (briefing/brief.json)",
+  "type": "object",
+  "required": [
+    "empresa",
+    "nicho",
+    "localizacao",
+    "contato",
+    "servicos_produtos",
+    "diferenciais",
+    "avaliacoes_reais",
+    "lacunas"
+  ],
+  "properties": {
+    "empresa": {
+      "type": "object",
+      "required": ["nome"],
+      "properties": {
+        "nome": { "type": "string" },
+        "slogan": { "type": "string" },
+        "descricao": { "type": "string" },
+        "fundacao": { "type": ["integer", "null"] }
+      }
+    },
+    "nicho": {
+      "type": "object",
+      "required": ["id", "confianca"],
+      "properties": {
+        "id": { "type": "string" },
+        "subnicho": { "type": "string" },
+        "confianca": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "localizacao": {
+      "type": "object",
+      "properties": {
+        "cidade": { "type": "string" },
+        "bairro": { "type": "string" },
+        "endereco": { "type": "string" },
+        "maps_url": { "type": "string" }
+      }
+    },
+    "contato": {
+      "type": "object",
+      "properties": {
+        "whatsapp": { "type": "string" },
+        "telefone": { "type": "string" },
+        "email": { "type": "string" },
+        "instagram": { "type": "string" }
+      }
+    },
+    "horarios": { "type": "array" },
+    "servicos_produtos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nome", "fonte"],
+        "properties": {
+          "nome": { "type": "string" },
+          "descricao": { "type": "string" },
+          "preco": {},
+          "fonte": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "diferenciais": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["texto", "fonte"],
+        "properties": {
+          "texto": { "type": "string" },
+          "fonte": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "avaliacoes_reais": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["autor", "texto", "fonte"],
+        "properties": {
+          "autor": { "type": "string" },
+          "texto": { "type": "string" },
+          "nota": {},
+          "fonte": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "identidade_existente": { "type": "object" },
+    "concorrentes": { "type": "array" },
+    "lacunas": { "type": "array", "items": { "type": "string" } }
+  }
+}

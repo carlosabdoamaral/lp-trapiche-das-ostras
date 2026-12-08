@@ -1,0 +1,52 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Republica todo dia 00:05 em São Paulo (vira faixa, festas e temporada nas datas certas)
+    - cron: '5 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: 404.html
+        run: cp dist/index.html dist/404.html && rm -rf dist/.vite
+      - name: CNAME opcional
+        run: |
+          DOMAIN=$(node --input-type=module -e "import c from './site.config.ts'; console.log(c.customDomain)")
+          if [ -n "$DOMAIN" ]; then echo "$DOMAIN" > dist/CNAME; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

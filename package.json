@@ -1,0 +1,52 @@
+{
+  "name": "lp-trapiche-das-ostras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "predev": "tsx scripts/build-tokens.ts",
+    "dev": "vite",
+    "prebuild": "npm run validate && tsx scripts/build-tokens.ts && tsx scripts/build-llms.ts",
+    "build": "vite-ssg build && tsx scripts/build-sitemap.ts",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsx scripts/build-tokens.ts && vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "validate": "tsx scripts/validate-content.ts",
+    "lhci": "lhci autorun"
+  },
+  "dependencies": {
+    "@unhead/vue": "^3.5.5",
+    "vue": "^3.5.47",
+    "vue-facing-decorator": "^4.0.1",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "ajv": "^8.20.0",
+    "beasties": "^0.5.7",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vite-ssg": "^29.0.0",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.4.0"
+  }
+}

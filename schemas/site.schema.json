@@ -1,0 +1,1442 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Conteúdo da landing page do Trapiche das Ostras",
+  "description": "Contrato do conteúdo (arquitetura, Parte 2). examples[0] ilustra o formato com fatos do brief; não é texto aprovado (o copywriter escreve o final e o verificador-fatos confere). Um arquivo por idioma de src/config/lingue.ts (site.json, site.es.json, site.en.json), todos neste schema. Datas em AAAA-MM-DD, inclusivas, no fuso America/Sao_Paulo. Horas em HH:MM (24h). Seção sem dados não renderiza. Campos fora deste schema são rejeitados (additionalProperties false). Regras que o JSON Schema não expressa (fatos iguais entre idiomas, tradução só em es/en, arquivo de foto existente, janelas sem sobreposição) ficam em scripts/validate-content.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "empresa",
+    "schemaType",
+    "culinaria",
+    "seo",
+    "contato",
+    "localizacao",
+    "horarios",
+    "faixa",
+    "hero",
+    "servimos",
+    "avaliacoes",
+    "entrega",
+    "visita",
+    "faq",
+    "ctaFinal",
+    "privacidade",
+    "etichette"
+  ],
+  "definitions": {
+    "texto": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "description": "AAAA-MM-DD, inclusiva, no fuso America/Sao_Paulo."
+    },
+    "mes": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+      "description": "AAAA-MM. Formatado na tela com Intl no idioma da página."
+    },
+    "hora": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "description": "HH:MM, 24h. Formatado na tela por formatarHora (pt: 11h30; es/en: 11:30)."
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "foto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt", "largura", "altura"],
+      "description": "Imagem em public/. src, largura e altura iguais nos três idiomas; alt traduzido. largura/altura = pixels reais do arquivo (viram width/height no HTML, sem CLS).",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^img/[a-z0-9]+(-[a-z0-9]+)*\\.(webp|avif|jpg|png)$",
+          "description": "Caminho relativo à base do site, sem barra inicial. Convenção: img/<prato-ou-cena>-<largura>.webp."
+        },
+        "alt": {
+          "$ref": "#/definitions/texto"
+        },
+        "largura": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "altura": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "fotoLegendada": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt", "largura", "altura", "legenda"],
+      "properties": {
+        "src": {
+          "$ref": "#/definitions/foto/properties/src"
+        },
+        "alt": {
+          "$ref": "#/definitions/texto"
+        },
+        "largura": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "altura": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "legenda": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "figcaption descritivo (ux 5.4.1). Nunca nomear espécie de peixe sem fonte."
+        }
+      }
+    },
+    "rotulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rotuloMenu": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12,
+      "description": "Item do menu: até 12 caracteres em cada idioma (ux 3.1)."
+    },
+    "rotuloBarra": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 14,
+      "description": "Botão da barra fixa mobile: até 14 caracteres (ux 6.1)."
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "empresa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nome", "descricao", "fundacao"],
+      "properties": {
+        "nome": {
+          "$ref": "#/definitions/texto",
+          "description": "Igual nos três idiomas. Consumidores: cabeçalho (alt do logo), rodapé, seo.ts, build-llms."
+        },
+        "descricao": {
+          "$ref": "#/definitions/texto",
+          "description": "Descrição curta do negócio. Consumidores: seo.ts (JSON-LD description), build-llms."
+        },
+        "fundacao": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100,
+          "description": "Ano (2007). Igual nos três idiomas. Consumidor: rodapé (etichette.rodapeDesde)."
+        }
+      }
+    },
+    "schemaType": {
+      "type": "string",
+      "enum": ["Restaurant"],
+      "description": "@type do JSON-LD (D13). Consumidor: seo.ts."
+    },
+    "culinaria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/texto"
+      },
+      "description": "servesCuisine do JSON-LD, no idioma da página. Consumidor: seo.ts."
+    },
+    "seo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "descricao"],
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "descricao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 155
+        },
+        "imagemOg": {
+          "$ref": "#/definitions/foto/properties/src",
+          "description": "Opcional. og:image e image do JSON-LD. Sem arquivo entregue pelo ui-designer, omitir."
+        }
+      }
+    },
+    "contato": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["whatsapp", "telefone", "instagram", "mensagensWhatsapp"],
+      "properties": {
+        "whatsapp": {
+          "type": "string",
+          "pattern": "^55\\d{10,11}$",
+          "description": "Só dígitos com DDI (D8): 5548992210671. Igual nos três idiomas."
+        },
+        "telefone": {
+          "type": "string",
+          "pattern": "^\\+\\d[\\d ()-]+$",
+          "description": "Formato internacional legível (D8): +55 48 99221-0671. Igual nos três idiomas. Gera tel:+5548992210671."
+        },
+        "instagram": {
+          "type": "string",
+          "pattern": "^https://www\\.instagram\\.com/[A-Za-z0-9._]+/?$",
+          "description": "URL completa (usada como href no rodapé e em sameAs). Igual nos três idiomas."
+        },
+        "mensagensWhatsapp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["whatsapp_mesa"],
+          "description": "Mensagem pré-preenchida por CTA, no idioma da página (estratégia 5.3). Chaves = CtaId de src/services/analytics.ts. Sem promessa de atendimento no idioma.",
+          "properties": {
+            "whatsapp_mesa": {
+              "$ref": "#/definitions/texto",
+              "description": "M1. Cabeçalho, hero, O que servimos, FAQ, CTA final, barra fixa."
+            },
+            "whatsapp_entrega": {
+              "$ref": "#/definitions/texto",
+              "description": "M2. Seção Entrega e FAQ. Sem ela, a seção Entrega não renderiza."
+            },
+            "whatsapp_festas": {
+              "$ref": "#/definitions/texto",
+              "description": "M3. Seção Festas e FAQ. Sem ela, a seção Festas não renderiza."
+            }
+          }
+        }
+      }
+    },
+    "localizacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["endereco", "bairro", "cidade", "uf", "mapsUrl", "geo"],
+      "description": "Todos os campos iguais nos três idiomas (endereço sem tradução). Sem CEP (decisão do portão 1). Endereço exibido = endereco, bairro, cidade, uf separados por vírgula.",
+      "properties": {
+        "endereco": {
+          "$ref": "#/definitions/texto",
+          "description": "Logradouro e número: Rod. Baldicero Filomeno, 11156."
+        },
+        "bairro": {
+          "$ref": "#/definitions/texto"
+        },
+        "cidade": {
+          "$ref": "#/definitions/texto"
+        },
+        "uf": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "mapsUrl": {
+          "$ref": "#/definitions/url",
+          "description": "Ficha do Google Maps. Destino de todo CTA maps_como_chegar (D11, sem iframe)."
+        },
+        "geo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lat", "lng"],
+          "description": "Só para o JSON-LD (GeoCoordinates, seo.ts). Nunca exibido no site (decisão do portão 2).",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lng": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        }
+      }
+    },
+    "horarios": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Horário regular, um item por grupo de dias: aberto (abre) ou fechado (fechado: true), nunca os dois. Sem fechamento do expediente (decisão do portão 1): não existe campo fecha. diasSemana não se repete entre itens (validate). Fora do JSON-LD. Consumidores: seção Horário e rodapé (etichette.horarioRegular e horarioFechado), build-llms. Hero e CTA final usam horarioCurto.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dias", "diasSemana"],
+        "properties": {
+          "dias": {
+            "$ref": "#/definitions/texto",
+            "description": "Rótulo traduzido: Terça a domingo."
+          },
+          "diasSemana": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 7,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "description": "ISO, 1 = segunda. Igual nos três idiomas."
+          },
+          "abre": {
+            "$ref": "#/definitions/hora"
+          },
+          "fechado": {
+            "type": "boolean",
+            "enum": [true],
+            "description": "Dia fechado (segunda). Item com fechado: true não tem abre. Exibido com etichette.horarioFechado."
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "abre": true
+            },
+            "required": ["abre"],
+            "not": {
+              "properties": {
+                "fechado": true
+              },
+              "required": ["fechado"]
+            }
+          },
+          {
+            "properties": {
+              "fechado": true
+            },
+            "required": ["fechado"],
+            "not": {
+              "properties": {
+                "abre": true
+              },
+              "required": ["abre"]
+            }
+          }
+        ]
+      }
+    },
+    "horariosEspeciais": {
+      "type": "array",
+      "maxItems": 1,
+      "description": "Opcional. Um período por vez (o próximo verão troca o item). Vira specialOpeningHoursSpecification sem dayOfWeek. Placeholders aceitos nos textos: {inicio}, {fim}, {depois} (dia seguinte ao fim), {abre}, {fecha}, preenchidos com formatarDataCurta/formatarHora no idioma da página. Fase: antes (hoje < inicio), durante (inicio <= hoje <= fim), depois (hoje > fim, nada renderiza).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rotulo",
+          "inicio",
+          "fim",
+          "abre",
+          "fecha",
+          "textoAntes",
+          "textoDurante",
+          "rotuloRegular"
+        ],
+        "properties": {
+          "rotulo": {
+            "$ref": "#/definitions/texto",
+            "description": "Título do bloco de temporada: Horário de verão."
+          },
+          "inicio": {
+            "$ref": "#/definitions/data"
+          },
+          "fim": {
+            "$ref": "#/definitions/data"
+          },
+          "abre": {
+            "$ref": "#/definitions/hora"
+          },
+          "fecha": {
+            "$ref": "#/definitions/hora"
+          },
+          "textoAntes": {
+            "$ref": "#/definitions/texto",
+            "description": "Fase antes. Ex.: De {inicio} a {fim}, das {abre} às {fecha}. Bloco em #horario e linha do rodapé. Nunca dizer todos os dias."
+          },
+          "textoDurante": {
+            "$ref": "#/definitions/texto",
+            "description": "Fase durante. Ex.: Até {fim}, das {abre} às {fecha}."
+          },
+          "rotuloRegular": {
+            "$ref": "#/definitions/texto",
+            "description": "Rótulo do horário regular enquanto a temporada não acabou. Ex.: Fora da temporada."
+          }
+        }
+      }
+    },
+    "faixa": {
+      "type": "array",
+      "description": "Faixa sazonal acima do cabeçalho (ux 5.1 e 8). Mostra o primeiro item cuja janela contém hoje; nenhum item, nenhuma faixa. Janelas não podem se sobrepor (validate). tema festas leva a #eventos, tema horario leva a #horario; o mesmo valor vai em banner_click.tema. Placeholders de horariosEspeciais aceitos. Texto preenchido até 90 caracteres (teste).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tema", "texto", "exibirAte"],
+        "properties": {
+          "tema": {
+            "type": "string",
+            "enum": ["festas", "horario"]
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "exibirDe": {
+            "$ref": "#/definitions/data"
+          },
+          "exibirAte": {
+            "$ref": "#/definitions/data"
+          }
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "apoio", "horarioCurto", "microtexto", "foto"],
+      "description": "Ordem no DOM (ux 5.3): titulo (h1), apoio, prova (avaliacoes.notas Google + etichette.provaHero), horarioCurto, CTA ctaWhatsapp, microtexto, CTA ctaComoChegar, foto.",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 70,
+          "description": "h1. Até 3 linhas em 360 px nos três idiomas."
+        },
+        "apoio": {
+          "$ref": "#/definitions/texto"
+        },
+        "horarioCurto": {
+          "$ref": "#/definitions/texto",
+          "description": "Texto curto e fixo de horário, igual em todos os estados por data A a D (decisões do orquestrador e do portão 2): A partir das 11h30. Não deriva de horarios; o componente não usa etichette.horarioRegular aqui."
+        },
+        "microtexto": {
+          "$ref": "#/definitions/texto",
+          "description": "Abaixo do CTA de WhatsApp. Sem promessa de tempo de resposta nem de reserva."
+        },
+        "foto": {
+          "$ref": "#/definitions/foto",
+          "description": "fetchpriority=high. Mobile: depois dos CTAs."
+        }
+      }
+    },
+    "servimos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "intro", "microtexto", "grupos"],
+      "description": "Seção O que servimos (#destaques, ux 5.4). Sem preço. Termina com CTA whatsapp_mesa + microtexto + etichette.provaCurta.",
+      "properties": {
+        "titulo": {
+          "$ref": "#/definitions/texto"
+        },
+        "intro": {
+          "$ref": "#/definitions/texto"
+        },
+        "microtexto": {
+          "$ref": "#/definitions/texto"
+        },
+        "grupos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "titulo"],
+            "description": "Subgrupo com h3. Renderiza na ordem: texto, itens, fotos, tambem, citação. Grupo sem texto, itens nem fotos não renderiza.",
+            "properties": {
+              "id": {
+                "$ref": "#/definitions/id"
+              },
+              "titulo": {
+                "$ref": "#/definitions/texto"
+              },
+              "texto": {
+                "$ref": "#/definitions/texto"
+              },
+              "itens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["nome", "descricao"],
+                  "properties": {
+                    "nome": {
+                      "$ref": "#/definitions/texto"
+                    },
+                    "descricao": {
+                      "$ref": "#/definitions/texto",
+                      "description": "Uma linha que explica o prato para quem nunca comeu."
+                    },
+                    "destaque": {
+                      "type": "boolean",
+                      "description": "Ênfase maior (ostras gratinadas). Não depende só de cor."
+                    }
+                  }
+                }
+              },
+              "fotos": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/fotoLegendada"
+                }
+              },
+              "tambem": {
+                "$ref": "#/definitions/texto",
+                "description": "Linha Também citados pelos clientes. Sem prometer disponibilidade diária."
+              },
+              "citacaoId": {
+                "$ref": "#/definitions/id",
+                "description": "id de avaliacoes.citacoes. A citação referenciada aqui sai da seção Avaliações (toda citação aparece uma única vez)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "avaliacoes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "linkTexto", "notas", "citacoes"],
+      "description": "Seção #avaliacoes (ux 5.5). Mostra as notas e as citações não referenciadas em servimos.grupos[].citacaoId, na ordem da lista; a primeira com ênfase maior. Nota fora do JSON-LD (D10).",
+      "properties": {
+        "titulo": {
+          "$ref": "#/definitions/texto"
+        },
+        "linkTexto": {
+          "$ref": "#/definitions/texto",
+          "description": "Link para a url da nota do Google (review_link_click)."
+        },
+        "notas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["plataforma", "nota", "total", "dataConsulta", "url"],
+            "description": "Igual nos três idiomas. A nota do Google também aparece no hero, em ProofLine e no CTA de O que servimos.",
+            "properties": {
+              "plataforma": {
+                "type": "string",
+                "enum": ["Google", "Tripadvisor"]
+              },
+              "nota": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5,
+                "description": "Formatada com Intl.NumberFormat (4,6 / 4.6)."
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dataConsulta": {
+                "$ref": "#/definitions/data",
+                "description": "Data da contagem, visível (etichette.notasContagem)."
+              },
+              "url": {
+                "$ref": "#/definitions/url"
+              }
+            }
+          }
+        },
+        "citacoes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "autor", "plataforma", "data", "url", "idioma", "texto"],
+            "description": "Avaliação real, literal, com fonte no brief. Tudo igual nos três idiomas, exceto traducao. Em site.json (pt) traducao não existe; em es/en é obrigatória (validate). Na página es/en: texto com lang=idioma, rótulo etichette.citacaoOriginal, e abaixo a traducao com etichette.citacaoTraducao e ênfase menor.",
+            "properties": {
+              "id": {
+                "$ref": "#/definitions/id"
+              },
+              "autor": {
+                "$ref": "#/definitions/texto",
+                "description": "Nome + inicial, como aprovado (Bruna L.). Sem inicial inventada (Viviane)."
+              },
+              "plataforma": {
+                "type": "string",
+                "enum": ["Google", "Tripadvisor"]
+              },
+              "data": {
+                "$ref": "#/definitions/mes"
+              },
+              "dataAproximada": {
+                "type": "boolean",
+                "description": "true quando a fonte só dá data relativa (um mês atrás): exibe etichette.citacaoCerca."
+              },
+              "url": {
+                "$ref": "#/definitions/url"
+              },
+              "idioma": {
+                "type": "string",
+                "enum": ["pt-BR"],
+                "description": "Idioma do texto original (atributo lang)."
+              },
+              "texto": {
+                "$ref": "#/definitions/texto",
+                "description": "Trecho literal, frases inteiras, pontuação original."
+              },
+              "traducao": {
+                "$ref": "#/definitions/texto",
+                "description": "Só em es/en: tradução livre, marcada como tradução."
+              }
+            }
+          }
+        }
+      }
+    },
+    "eventos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exibirAte",
+        "titulo",
+        "convite",
+        "tipos",
+        "horarioAntes",
+        "horarioDurante",
+        "chamada",
+        "cta",
+        "microtexto"
+      ],
+      "description": "Opcional. Seção Festas (#eventos, ux 5.6). Renderiza se hoje <= exibirAte e houver contato.mensagensWhatsapp.whatsapp_festas. Linha de horário pela fase de horariosEspeciais (antes: horarioAntes; durante: horarioDurante; depois ou sem período: nada). Placeholders de horariosEspeciais aceitos. Sem foto, valor, pacote ou capacidade.",
+      "properties": {
+        "exibirAte": {
+          "$ref": "#/definitions/data"
+        },
+        "titulo": {
+          "$ref": "#/definitions/texto"
+        },
+        "convite": {
+          "$ref": "#/definitions/texto"
+        },
+        "tipos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/texto"
+          }
+        },
+        "horarioAntes": {
+          "$ref": "#/definitions/texto"
+        },
+        "horarioDurante": {
+          "$ref": "#/definitions/texto"
+        },
+        "chamada": {
+          "$ref": "#/definitions/texto",
+          "description": "Reserve sua data!"
+        },
+        "cta": {
+          "$ref": "#/definitions/texto",
+          "description": "Botão whatsapp_festas."
+        },
+        "microtexto": {
+          "$ref": "#/definitions/texto",
+          "description": "Avisa que a mensagem tem campos entre colchetes para completar."
+        }
+      }
+    },
+    "entrega": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "linhas", "cta", "microtexto"],
+      "description": "Seção Entrega (#delivery, ux 5.7). iFood só em texto, sem link. Renderiza se houver contato.mensagensWhatsapp.whatsapp_entrega.",
+      "properties": {
+        "titulo": {
+          "$ref": "#/definitions/texto"
+        },
+        "linhas": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/definitions/texto"
+          }
+        },
+        "cta": {
+          "$ref": "#/definitions/texto",
+          "description": "Botão whatsapp_entrega."
+        },
+        "microtexto": {
+          "$ref": "#/definitions/texto",
+          "description": "Avisa que a mensagem tem o campo do bairro para completar."
+        }
+      }
+    },
+    "visita": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "tituloHorario", "tituloComoChegar"],
+      "description": "Títulos da seção Horário e como chegar (#horario, bloco #como-chegar, ux 5.8).",
+      "properties": {
+        "titulo": {
+          "$ref": "#/definitions/texto",
+          "description": "h2."
+        },
+        "tituloHorario": {
+          "$ref": "#/definitions/texto",
+          "description": "h3."
+        },
+        "tituloComoChegar": {
+          "$ref": "#/definitions/texto",
+          "description": "h3 do bloco #como-chegar."
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "Perguntas (ux 5.9). Item com janela (exibirDe/exibirAte) só aparece dentro dela, também no FAQPage do JSON-LD e no llms.txt. Frase datada dentro de uma resposta = dois itens com o mesmo id e janelas complementares (validate: mesmo id nunca visível duas vezes no mesmo dia). No máximo 6 visíveis em qualquer dia (teste). Sem compactação.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "pergunta", "resposta"],
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/id",
+            "description": "Estável e igual nos três idiomas; vai em faq_open.pergunta_id."
+          },
+          "pergunta": {
+            "$ref": "#/definitions/texto"
+          },
+          "resposta": {
+            "$ref": "#/definitions/texto",
+            "description": "Texto literal, sem placeholders (vai ao JSON-LD e ao llms.txt)."
+          },
+          "exibirDe": {
+            "$ref": "#/definitions/data"
+          },
+          "exibirAte": {
+            "$ref": "#/definitions/data"
+          },
+          "acao": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cta", "texto"],
+            "description": "Link de ação depois da resposta (cta_click com secao=faq).",
+            "properties": {
+              "cta": {
+                "type": "string",
+                "enum": ["whatsapp_mesa", "whatsapp_entrega", "whatsapp_festas", "maps_como_chegar"]
+              },
+              "texto": {
+                "$ref": "#/definitions/texto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ctaFinal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "texto", "horarioCurto"],
+      "description": "Seção #contato (ux 5.10): titulo, texto, horarioCurto, CTAs ctaWhatsapp e ctaComoChegar, etichette.provaCurta.",
+      "properties": {
+        "titulo": {
+          "$ref": "#/definitions/texto"
+        },
+        "texto": {
+          "$ref": "#/definitions/texto"
+        },
+        "horarioCurto": {
+          "$ref": "#/definitions/texto",
+          "description": "Texto curto e fixo de horário, igual em todos os estados por data A a D (decisões do orquestrador e do portão 2): A partir das 11h30. Não deriva de horarios; o componente não usa etichette.horarioRegular aqui."
+        }
+      }
+    },
+    "privacidade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descricao", "atualizadoEm"],
+      "description": "Página /privacidade. Os textos do corpo continuam em etichette.privacidade*.",
+      "properties": {
+        "descricao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 155,
+          "description": "meta description da página de privacidade (buildHead)."
+        },
+        "atualizadoEm": {
+          "$ref": "#/definitions/data",
+          "description": "Data da última revisão do texto, igual nos três idiomas. Exibida com etichette.privacidadeAtualizadaEm."
+        },
+        "avisoDemonstracao": {
+          "$ref": "#/definitions/texto",
+          "description": "Opcional. Aviso de que o site é uma demonstração. Renderiza só se presente e site.config.noindex for true; sai do conteúdo na publicação real."
+        }
+      }
+    },
+    "avisoPrevia": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "description": "Opcional (D27). Linha curta de prévia não oficial, em aprovação pelo restaurante. Só renderiza com site.config.noindex true; renderizada pelo FooterSection em todas as páginas. Sai do conteúdo na publicação real."
+    },
+    "etichette": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Rótulos de interface. Mesmas chaves em src/config/etichette.ts (CHIAVI_ETICHETTE); um teste confere que a lista é igual a este required. Placeholders entre chaves são preenchidos pelo código com fillTemplate.",
+      "required": [
+        "pularConteudo",
+        "faixaAria",
+        "menu",
+        "menuAria",
+        "navPratos",
+        "navAvaliacoes",
+        "navFestas",
+        "navEntrega",
+        "navHorario",
+        "navPerguntas",
+        "idiomaAria",
+        "ctaWhatsapp",
+        "ctaComoChegar",
+        "novaAba",
+        "barraAria",
+        "barraWhatsapp",
+        "barraComoChegar",
+        "horarioRegular",
+        "horarioFechado",
+        "provaHero",
+        "provaCurta",
+        "notaTotal",
+        "notasContagem",
+        "citacaoOriginal",
+        "citacaoTraducao",
+        "citacaoCerca",
+        "copiarEndereco",
+        "enderecoCopiado",
+        "faqTitulo",
+        "instagram",
+        "rodapeEndereco",
+        "rodapeContato",
+        "rodapeHorario",
+        "rodapeIdiomas",
+        "rodapeDesde",
+        "privacidade",
+        "cookieAria",
+        "cookieTexto",
+        "cookieAceitar",
+        "cookieRecusar",
+        "privacidadeTitulo",
+        "privacidadeIntro",
+        "privacidadeAtualizadaEm",
+        "privacidadeDadosTitulo",
+        "privacidadeDados",
+        "privacidadeCookiesTitulo",
+        "privacidadeCookies",
+        "privacidadeDireitosTitulo",
+        "privacidadeDireitos",
+        "privacidadeResponsavelTitulo",
+        "privacidadeVoltar"
+      ],
+      "properties": {
+        "pularConteudo": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Link pular para o conteúdo (primeiro focável, antes da faixa)."
+        },
+        "faixaAria": {
+          "$ref": "#/definitions/rotulo",
+          "description": "aria-label do aside da faixa sazonal."
+        },
+        "menu": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Texto visível do summary do menu mobile."
+        },
+        "menuAria": {
+          "$ref": "#/definitions/rotulo",
+          "description": "aria-label do nav de seções."
+        },
+        "navPratos": {
+          "$ref": "#/definitions/rotuloMenu",
+          "description": "#destaques."
+        },
+        "navAvaliacoes": {
+          "$ref": "#/definitions/rotuloMenu",
+          "description": "#avaliacoes."
+        },
+        "navFestas": {
+          "$ref": "#/definitions/rotuloMenu",
+          "description": "#eventos."
+        },
+        "navEntrega": {
+          "$ref": "#/definitions/rotuloMenu",
+          "description": "#delivery."
+        },
+        "navHorario": {
+          "$ref": "#/definitions/rotuloMenu",
+          "description": "#horario."
+        },
+        "navPerguntas": {
+          "$ref": "#/definitions/rotuloMenu",
+          "description": "#faq."
+        },
+        "idiomaAria": {
+          "$ref": "#/definitions/rotulo",
+          "description": "aria-label do seletor de idioma."
+        },
+        "ctaWhatsapp": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Botão whatsapp_mesa (hero, O que servimos, CTA final, cabeçalho desktop) e nome acessível do ícone do cabeçalho mobile."
+        },
+        "ctaComoChegar": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Botão maps_como_chegar (hero, #como-chegar, CTA final)."
+        },
+        "novaAba": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Sufixo só para leitor de tela em links que abrem nova aba."
+        },
+        "barraAria": {
+          "$ref": "#/definitions/rotulo",
+          "description": "aria-label do aside da barra fixa."
+        },
+        "barraWhatsapp": {
+          "$ref": "#/definitions/rotuloBarra"
+        },
+        "barraComoChegar": {
+          "$ref": "#/definitions/rotuloBarra"
+        },
+        "horarioRegular": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholders {dias} e {abre}. Seção Horário e rodapé. Ex.: {dias}, a partir das {abre}."
+        },
+        "horarioFechado": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholder {dias}, para item de horarios com fechado: true. Ex.: {dias}: fechado."
+        },
+        "provaHero": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholders {total} e {plataforma}, ao lado da nota em destaque. Ex.: {total} avaliações no {plataforma}."
+        },
+        "provaCurta": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholders {nota} e {plataforma}. Ex.: {nota} no {plataforma}."
+        },
+        "notaTotal": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholder {total}. Ex.: {total} avaliações."
+        },
+        "notasContagem": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholder {data} (data longa no idioma). Ex.: Contagem de {data}."
+        },
+        "citacaoOriginal": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Só em es/en, junto do texto original. Ex.: Avaliação original em português."
+        },
+        "citacaoTraducao": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Só em es/en, antes da tradução. Ex.: Tradução livre."
+        },
+        "citacaoCerca": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholder {data} (mês e ano). Para dataAproximada. Ex.: cerca de {data}."
+        },
+        "copiarEndereco": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "enderecoCopiado": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Rótulo por 3 s e anúncio aria-live depois de copiar."
+        },
+        "faqTitulo": {
+          "$ref": "#/definitions/rotulo",
+          "description": "h2 de #faq."
+        },
+        "instagram": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Link do Instagram no rodapé."
+        },
+        "rodapeEndereco": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "rodapeContato": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "rodapeHorario": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "rodapeIdiomas": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "rodapeDesde": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholder {ano} (empresa.fundacao). Ex.: Desde {ano}."
+        },
+        "privacidade": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Link para /privacidade (rodapé e banner de cookies)."
+        },
+        "cookieAria": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "cookieTexto": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "cookieAceitar": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "cookieRecusar": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "privacidadeTitulo": {
+          "$ref": "#/definitions/rotulo",
+          "description": "h1 e title da página."
+        },
+        "privacidadeIntro": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholder {empresa}."
+        },
+        "privacidadeAtualizadaEm": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Placeholder {data} (privacidade.atualizadoEm em data longa). Ex.: Atualizada em {data}."
+        },
+        "privacidadeDadosTitulo": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "privacidadeDados": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "privacidadeCookiesTitulo": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "privacidadeCookies": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "privacidadeDireitosTitulo": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "privacidadeDireitos": {
+          "$ref": "#/definitions/rotulo"
+        },
+        "privacidadeResponsavelTitulo": {
+          "$ref": "#/definitions/rotulo",
+          "description": "Seguido de empresa.nome e do endereço completo."
+        },
+        "privacidadeVoltar": {
+          "$ref": "#/definitions/rotulo"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "empresa": {
+        "nome": "Trapiche das Ostras",
+        "descricao": "Restaurante de frutos do mar à beira-mar no Ribeirão da Ilha, em Florianópolis (SC), com ostras in natura e gratinadas, petiscos, porções e drinques. Desde 2007.",
+        "fundacao": 2007
+      },
+      "schemaType": "Restaurant",
+      "culinaria": ["Frutos do mar"],
+      "seo": {
+        "titulo": "Trapiche das Ostras | Ostras no Ribeirão da Ilha",
+        "descricao": "Ostras in natura e gratinadas, peixes e frutos do mar à beira-mar no Ribeirão da Ilha, Florianópolis. Terça a domingo, a partir das 11h30.",
+        "imagemOg": "img/og-ostras-trapiche.jpg"
+      },
+      "contato": {
+        "whatsapp": "5548992210671",
+        "telefone": "+55 48 99221-0671",
+        "instagram": "https://www.instagram.com/trapichedasostras/",
+        "mensagensWhatsapp": {
+          "whatsapp_mesa": "Olá, Trapiche das Ostras! Vim pelo site e queria saber sobre mesa e cardápio.",
+          "whatsapp_entrega": "Olá, Trapiche das Ostras! Vim pelo site e quero pedir para entrega. Meu bairro é [Tapera ou Ribeirão da Ilha]. Qual é a taxa de entrega?",
+          "whatsapp_festas": "Olá, Trapiche das Ostras! Vim pelo site e quero um orçamento para festa de fim de ano. Tipo: [confraternização de empresa, jantar ou encontro de família]. Data: [data]. Pessoas: [quantas]."
+        }
+      },
+      "localizacao": {
+        "endereco": "Rod. Baldicero Filomeno, 11156",
+        "bairro": "Ribeirão da Ilha",
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "mapsUrl": "https://www.google.com/maps/place/Trapiche+das+Ostras/@-27.7507632,-48.5604943,17z/data=!3m1!4b1!4m6!3m5!1s0x95272f8af6ec3633:0xc19439231159a724!8m2!3d-27.7507632!4d-48.5604943!16s%2Fg%2F11dxs2pbwf",
+        "geo": {
+          "lat": -27.7507632,
+          "lng": -48.5604943
+        }
+      },
+      "horarios": [
+        {
+          "dias": "Segunda",
+          "diasSemana": [1],
+          "fechado": true
+        },
+        {
+          "dias": "Terça a domingo",
+          "diasSemana": [2, 3, 4, 5, 6, 7],
+          "abre": "11:30"
+        }
+      ],
+      "horariosEspeciais": [
+        {
+          "rotulo": "Horário de verão",
+          "inicio": "2026-12-19",
+          "fim": "2027-01-23",
+          "abre": "11:30",
+          "fecha": "22:00",
+          "textoAntes": "De {inicio} a {fim}, das {abre} às {fecha}.",
+          "textoDurante": "Até {fim}, das {abre} às {fecha}.",
+          "rotuloRegular": "Fora da temporada"
+        }
+      ],
+      "faixa": [
+        {
+          "tema": "festas",
+          "texto": "Festas de fim de ano: reserve sua data. A partir de {inicio}, das {abre} às {fecha}.",
+          "exibirAte": "2026-12-18"
+        },
+        {
+          "tema": "festas",
+          "texto": "Até {fim}, das {abre} às {fecha}. Festas de fim de ano: reserve sua data.",
+          "exibirDe": "2026-12-19",
+          "exibirAte": "2026-12-31"
+        },
+        {
+          "tema": "horario",
+          "texto": "Horário de verão: até {fim}, das {abre} às {fecha}.",
+          "exibirDe": "2027-01-01",
+          "exibirAte": "2027-01-23"
+        }
+      ],
+      "hero": {
+        "titulo": "Ostras e frutos do mar à beira-mar no Ribeirão da Ilha",
+        "apoio": "À beira-mar, no trapiche, desde 2007.",
+        "horarioCurto": "A partir das 11h30",
+        "microtexto": "Pergunte sobre mesa, horário e cardápio.",
+        "foto": {
+          "src": "img/ostras-trapiche-480.webp",
+          "alt": "Prato de ostras sobre o trapiche, com a baía ao fundo",
+          "largura": 480,
+          "altura": 640
+        }
+      },
+      "servimos": {
+        "titulo": "O que servimos",
+        "intro": "Os pratos que os clientes mais citam. Pergunte sobre o cardápio do dia.",
+        "microtexto": "Pergunte sobre o cardápio.",
+        "grupos": [
+          {
+            "id": "ostras",
+            "titulo": "Ostras",
+            "itens": [
+              {
+                "nome": "In natura",
+                "descricao": "Destaque da casa na descrição do Google."
+              },
+              {
+                "nome": "Gratinadas",
+                "descricao": "A mais citada nas avaliações do Google.",
+                "destaque": true
+              },
+              {
+                "nome": "Com alho e óleo",
+                "descricao": "Citada por clientes no Google."
+              }
+            ],
+            "citacaoId": "luiza-s"
+          },
+          {
+            "id": "peixes",
+            "titulo": "Peixes e frutos do mar",
+            "fotos": [
+              {
+                "src": "img/isca-peixe-480.webp",
+                "alt": "Isca de peixe empanada com fritas, arroz e pirão",
+                "largura": 480,
+                "altura": 640,
+                "legenda": "Isca de peixe com fritas, arroz e pirão"
+              },
+              {
+                "src": "img/peixe-grelhado-513.webp",
+                "alt": "Filés de peixe grelhados com pirão, arroz e fritas",
+                "largura": 513,
+                "altura": 640,
+                "legenda": "Filé de peixe grelhado com pirão, arroz e fritas"
+              },
+              {
+                "src": "img/file-milanesa-camarao-485.webp",
+                "alt": "Filé à milanesa coberto com camarão, com arroz, fritas e salada",
+                "largura": 485,
+                "altura": 640,
+                "legenda": "Filé à milanesa com camarão"
+              },
+              {
+                "src": "img/arroz-frutos-do-mar-480.webp",
+                "alt": "Arroz com camarões e mexilhões",
+                "largura": 480,
+                "altura": 640,
+                "legenda": "Arroz de frutos do mar"
+              },
+              {
+                "src": "img/camarao-alho-oleo-485.webp",
+                "alt": "Camarões salteados com limão",
+                "largura": 485,
+                "altura": 640,
+                "legenda": "Camarão alho e óleo"
+              },
+              {
+                "src": "img/camarao-empanado-361.webp",
+                "alt": "Camarão empanado com molho",
+                "largura": 361,
+                "altura": 481,
+                "legenda": "Camarão empanado com molho"
+              }
+            ],
+            "tambem": "Também citados pelos clientes: robalo grelhado com pirão e linguado.",
+            "citacaoId": "nereide-m"
+          },
+          {
+            "id": "petiscos",
+            "titulo": "Petiscos, porções e drinques",
+            "texto": "Também há petiscos, porções e drinques."
+          }
+        ]
+      },
+      "avaliacoes": {
+        "titulo": "Avaliações",
+        "linkTexto": "Ver avaliações no Google",
+        "notas": [
+          {
+            "plataforma": "Google",
+            "nota": 4.6,
+            "total": 650,
+            "dataConsulta": "2026-12-08",
+            "url": "https://www.google.com/maps/place/Trapiche+das+Ostras/@-27.7507632,-48.5604943,17z/data=!3m1!4b1!4m6!3m5!1s0x95272f8af6ec3633:0xc19439231159a724!8m2!3d-27.7507632!4d-48.5604943!16s%2Fg%2F11dxs2pbwf"
+          },
+          {
+            "plataforma": "Tripadvisor",
+            "nota": 4.6,
+            "total": 40,
+            "dataConsulta": "2026-12-08",
+            "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html"
+          }
+        ],
+        "citacoes": [
+          {
+            "id": "bruna-l",
+            "autor": "Bruna L.",
+            "plataforma": "Google",
+            "data": "2026-11",
+            "dataAproximada": true,
+            "url": "https://www.google.com/maps/place/Trapiche+das+Ostras/@-27.7507632,-48.5604943,17z/data=!3m1!4b1!4m6!3m5!1s0x95272f8af6ec3633:0xc19439231159a724!8m2!3d-27.7507632!4d-48.5604943!16s%2Fg%2F11dxs2pbwf",
+            "idioma": "pt-BR",
+            "texto": "Adorei o tempero das ostras gratinadas e da com alho e óleo , muito frescas e bem temperadas , valores justos , lugar pitoresco e tranquilo no Ribeirão da ilha ,"
+          },
+          {
+            "id": "ana-paula-c",
+            "autor": "Ana Paula C.",
+            "plataforma": "Tripadvisor",
+            "data": "2019-07",
+            "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+            "idioma": "pt-BR",
+            "texto": "Em Floripa esse passeio é imperdível. Valor justo e comida caseira."
+          },
+          {
+            "id": "viviane",
+            "autor": "Viviane",
+            "plataforma": "Tripadvisor",
+            "data": "2019-09",
+            "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+            "idioma": "pt-BR",
+            "texto": "O lugar e lindo e a comida mto gostosa. Valor justo."
+          },
+          {
+            "id": "luiza-s",
+            "autor": "Luiza S.",
+            "plataforma": "Tripadvisor",
+            "data": "2023-04",
+            "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+            "idioma": "pt-BR",
+            "texto": "Nunca havia comido ostras frescas, mas fui positivamente surpreendida (principalmente pelas ostras gratinadas)."
+          },
+          {
+            "id": "nereide-m",
+            "autor": "Nereide M.",
+            "plataforma": "Tripadvisor",
+            "data": "2023-04",
+            "url": "https://www.tripadvisor.com.br/Restaurant_Review-g303576-d7649257-Reviews-Trapiche_das_Ostras-Florianopolis_State_of_Santa_Catarina.html",
+            "idioma": "pt-BR",
+            "texto": "Robalo grelhado com molho de camarão e pirão de peixe! Maravilhoso!!!"
+          }
+        ]
+      },
+      "eventos": {
+        "exibirAte": "2026-12-31",
+        "titulo": "Festas de fim de ano",
+        "convite": "Celebre os momentos mais especiais do ano em um cenário inesquecível, à beira-mar!",
+        "tipos": [
+          "Confraternizações de empresas",
+          "Jantares especiais",
+          "Encontros familiares",
+          "Celebrações de fim de ano"
+        ],
+        "horarioAntes": "A partir de {inicio}, das {abre} às {fecha}.",
+        "horarioDurante": "Na temporada, aberto até as {fecha}.",
+        "chamada": "Reserve sua data!",
+        "cta": "Pedir orçamento da festa",
+        "microtexto": "Informações e orçamentos pelo WhatsApp. A mensagem já traz tipo, data e número de pessoas para você completar."
+      },
+      "entrega": {
+        "titulo": "Entrega",
+        "linhas": [
+          "Entregamos na Tapera e no Ribeirão da Ilha.",
+          "Pedidos pelo WhatsApp ou pelo iFood.",
+          "Consulte a taxa de entrega."
+        ],
+        "cta": "Pedir entrega no WhatsApp",
+        "microtexto": "A mensagem já traz o campo do bairro para você completar."
+      },
+      "visita": {
+        "titulo": "Horário e como chegar",
+        "tituloHorario": "Horário",
+        "tituloComoChegar": "Como chegar"
+      },
+      "faq": [
+        {
+          "id": "horario",
+          "pergunta": "Qual é o horário?",
+          "resposta": "Terça a domingo, a partir das 11h30. De 19/12 a 23/01, das 11h30 às 22h.",
+          "exibirAte": "2027-01-23"
+        },
+        {
+          "id": "horario",
+          "pergunta": "Qual é o horário?",
+          "resposta": "Terça a domingo, a partir das 11h30.",
+          "exibirDe": "2027-01-24"
+        },
+        {
+          "id": "reserva",
+          "pergunta": "Preciso reservar?",
+          "resposta": "Para o almoço, chame no WhatsApp e pergunte sobre mesa. Para festas de fim de ano, reserve sua data pelo WhatsApp.",
+          "exibirAte": "2026-12-31",
+          "acao": {
+            "cta": "whatsapp_mesa",
+            "texto": "Chamar no WhatsApp"
+          }
+        },
+        {
+          "id": "reserva",
+          "pergunta": "Preciso reservar?",
+          "resposta": "Para o almoço, chame no WhatsApp e pergunte sobre mesa.",
+          "exibirDe": "2027-01-01",
+          "acao": {
+            "cta": "whatsapp_mesa",
+            "texto": "Chamar no WhatsApp"
+          }
+        },
+        {
+          "id": "preco",
+          "pergunta": "Quanto custa?",
+          "resposta": "Pergunte sobre o cardápio no WhatsApp. Clientes falam em \"valores justos\" (Bruna L., Google).",
+          "acao": {
+            "cta": "whatsapp_mesa",
+            "texto": "Perguntar no WhatsApp"
+          }
+        },
+        {
+          "id": "onde-fica",
+          "pergunta": "Onde fica?",
+          "resposta": "Na Rod. Baldicero Filomeno, 11156, Ribeirão da Ilha, Florianópolis, SC.",
+          "acao": {
+            "cta": "maps_como_chegar",
+            "texto": "Como chegar"
+          }
+        },
+        {
+          "id": "entrega",
+          "pergunta": "Vocês fazem entrega?",
+          "resposta": "Sim, na Tapera e no Ribeirão da Ilha, pelo WhatsApp ou pelo iFood. Consulte a taxa de entrega.",
+          "acao": {
+            "cta": "whatsapp_entrega",
+            "texto": "Pedir entrega no WhatsApp"
+          }
+        },
+        {
+          "id": "festas",
+          "pergunta": "Fazem festas e confraternizações?",
+          "resposta": "Sim. Confraternizações de empresas, jantares especiais, encontros familiares e celebrações de fim de ano, sob orçamento. Reserve sua data pelo WhatsApp.",
+          "exibirAte": "2026-12-31",
+          "acao": {
+            "cta": "whatsapp_festas",
+            "texto": "Pedir orçamento da festa"
+          }
+        }
+      ],
+      "ctaFinal": {
+        "titulo": "Esperamos por você!",
+        "texto": "No trapiche do Ribeirão da Ilha.",
+        "horarioCurto": "A partir das 11h30"
+      },
+      "privacidade": {
+        "descricao": "Como o site do Trapiche das Ostras trata dados e cookies.",
+        "atualizadoEm": "2026-12-08",
+        "avisoDemonstracao": "Este site é uma versão de demonstração."
+      },
+      "avisoPrevia": "Prévia não oficial, em aprovação pelo restaurante.",
+      "etichette": {
+        "pularConteudo": "Pular para o conteúdo",
+        "faixaAria": "Aviso da temporada",
+        "menu": "Menu",
+        "menuAria": "Seções",
+        "navPratos": "Pratos",
+        "navAvaliacoes": "Avaliações",
+        "navFestas": "Festas",
+        "navEntrega": "Entrega",
+        "navHorario": "Horário",
+        "navPerguntas": "Perguntas",
+        "idiomaAria": "Idioma",
+        "ctaWhatsapp": "Chamar no WhatsApp",
+        "ctaComoChegar": "Como chegar",
+        "novaAba": "(abre em nova aba)",
+        "barraAria": "Ações rápidas",
+        "barraWhatsapp": "WhatsApp",
+        "barraComoChegar": "Como chegar",
+        "horarioRegular": "{dias}, a partir das {abre}",
+        "horarioFechado": "{dias}: fechado",
+        "provaHero": "{total} avaliações no {plataforma}",
+        "provaCurta": "{nota} no {plataforma}",
+        "notaTotal": "{total} avaliações",
+        "notasContagem": "Contagem de {data}",
+        "citacaoOriginal": "Avaliação original em português",
+        "citacaoTraducao": "Tradução livre",
+        "citacaoCerca": "cerca de {data}",
+        "copiarEndereco": "Copiar endereço",
+        "enderecoCopiado": "Endereço copiado",
+        "faqTitulo": "Perguntas frequentes",
+        "instagram": "Ver no Instagram",
+        "rodapeEndereco": "Endereço",
+        "rodapeContato": "Contato",
+        "rodapeHorario": "Horário",
+        "rodapeIdiomas": "Idiomas",
+        "rodapeDesde": "Desde {ano}",
+        "privacidade": "Privacidade",
+        "cookieAria": "Cookies",
+        "cookieTexto": "Usamos cookies de medição (Google Analytics) só se você aceitar.",
+        "cookieAceitar": "Aceitar",
+        "cookieRecusar": "Recusar",
+        "privacidadeTitulo": "Privacidade",
+        "privacidadeIntro": "Esta página explica como o site do {empresa} trata dados.",
+        "privacidadeAtualizadaEm": "Atualizada em {data}",
+        "privacidadeDadosTitulo": "Dados pessoais",
+        "privacidadeDados": "O site não tem formulário e não pede dados pessoais. Ao tocar em um botão de WhatsApp, a conversa acontece no próprio WhatsApp.",
+        "privacidadeCookiesTitulo": "Cookies",
+        "privacidadeCookies": "Cookies de medição só são usados se você aceitar no aviso de cookies. Sem aceite, nenhum é gravado.",
+        "privacidadeDireitosTitulo": "Seus direitos",
+        "privacidadeDireitos": "Você pode mudar sua escolha sobre cookies apagando os dados do site no navegador.",
+        "privacidadeResponsavelTitulo": "Responsável",
+        "privacidadeVoltar": "Voltar ao início"
+      }
+    }
+  ]
+}
