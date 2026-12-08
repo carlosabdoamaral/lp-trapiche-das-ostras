@@ -93,10 +93,10 @@
     "horarioCurto": "From 11:30",
     "microtexto": "Ask about tables, hours and the menu.",
     "foto": {
-      "src": "img/ostras-trapiche-480.webp",
+      "src": "img/ostras-trapiche-1200.webp",
       "alt": "Plate of oysters with lemon on the trapiche, with the bay in the background",
-      "largura": 480,
-      "altura": 640
+      "largura": 1200,
+      "altura": 1600
     }
   },
   "servimos": {
@@ -126,46 +126,39 @@
         "titulo": "Fish and seafood",
         "fotos": [
           {
-            "src": "img/isca-peixe-480.webp",
+            "src": "img/isca-peixe-1200.webp",
             "alt": "Platter of breaded fish strips with lemon, rice and fries, with a bowl of pirão on the side",
-            "largura": 480,
-            "altura": 640,
+            "largura": 1200,
+            "altura": 1600,
             "legenda": "Breaded fish strips"
           },
           {
-            "src": "img/peixe-grelhado-513.webp",
+            "src": "img/peixe-grelhado-1200.webp",
             "alt": "Platter of golden fish fillets with lemon and pickled vegetables; beside it, bowls of pirão, fries and rice",
-            "largura": 513,
-            "altura": 640,
+            "largura": 1200,
+            "altura": 1496,
             "legenda": "Fish fillet, pirão, rice and fries"
           },
           {
-            "src": "img/file-milanesa-camarao-485.webp",
+            "src": "img/file-milanesa-camarao-1200.webp",
             "alt": "Platter of three breaded fillets topped with shrimp, next to rice, fries, lettuce and tomato salad and pirão",
-            "largura": 485,
-            "altura": 640,
+            "largura": 1200,
+            "altura": 1583,
             "legenda": "Breaded fillet with shrimp"
           },
           {
-            "src": "img/arroz-frutos-do-mar-480.webp",
+            "src": "img/arroz-frutos-do-mar-1200.webp",
             "alt": "Oval platter of rice with whole shrimp and mussels in the shell",
-            "largura": 480,
-            "altura": 640,
+            "largura": 1200,
+            "altura": 1600,
             "legenda": "Rice with shrimp and mussels"
           },
           {
-            "src": "img/camarao-salteado-485.webp",
+            "src": "img/camarao-salteado-1200.webp",
             "alt": "Platter of sautéed shrimp with toasted seasoning and two lemon slices",
-            "largura": 485,
-            "altura": 640,
+            "largura": 1200,
+            "altura": 1583,
             "legenda": "Sautéed shrimp"
-          },
-          {
-            "src": "img/camarao-empanado-361.webp",
-            "alt": "Platter of breaded shrimp with a small pot of pink sauce",
-            "largura": 361,
-            "altura": 481,
-            "legenda": "Breaded shrimp"
           }
         ],
         "tambem": "Also mentioned by customers: grilled robalo with pirão and linguado.",

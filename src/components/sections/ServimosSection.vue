@@ -34,7 +34,7 @@
               <figure :class="['prato', `prato--${cena(f.src)}`]">
                 <FotoPrato
                   :foto="f"
-                  sizes="(min-width: 56.25rem) 240px, (min-width: 21.25rem) 45vw, 240px"
+                  sizes="(min-width: 56.25rem) 33vw, 50vw"
                   :decorativa="f.alt === f.legenda"
                 />
                 <figcaption>{{ f.legenda }}</figcaption>

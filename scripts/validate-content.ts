@@ -184,7 +184,7 @@ for (const { lingua, caminho, site } of conteudos) {
       continue
     }
     const [, base, largura] = m
-    for (const v of [src, `${base}-${largura}.avif`, `${base}-240.webp`, `${base}-240.avif`])
+    for (const v of [src, `${base}-${largura}.avif`, `${base}-480.webp`, `${base}-480.avif`, `${base}-800.webp`, `${base}-800.avif`])
       if (!existsSync(`public/${v}`)) erro(`${caminho}: falta public/${v} (variante de ${src}).`)
   }
   const og = (site.seo as Obj | undefined)?.imagemOg

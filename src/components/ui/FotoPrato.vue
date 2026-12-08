@@ -43,7 +43,7 @@ class FotoPrato extends Vue {
   srcset(formato: 'avif' | 'webp') {
     const base = this.foto.src.replace(/-\d+\.\w+$/, '')
     const l = this.foto.largura
-    const larguras = [240, ...(l >= LIMITE_MEDIA ? [MEDIA] : []), l]
+    const larguras = [480, 800, l]
     return larguras.map((w) => `${this.url(`${base}-${w}.${formato}`)} ${w}w`).join(', ')
   }
 }

@@ -29,7 +29,7 @@
       <figure class="hero__foto">
         <FotoPrato
           :foto="hero.foto"
-          sizes="(min-width: 56.25rem) 360px, min(60vw, 240px)"
+          sizes="(min-width: 56.25rem) 50vw, 100vw"
           prioridade
         />
       </figure>
