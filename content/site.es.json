@@ -99,6 +99,23 @@
       "altura": 1600
     }
   },
+  "ambiente": {
+    "rotulo": "Desde 2007 · Ribeirão da Ilha",
+    "titulo": "Mesas sobre el mar, frente a la bahía",
+    "texto": "En el muelle del Trapiche, la mesa está sobre el agua, con la bahía y las montañas de fondo. Un lugar para comer ostras sin apuro.",
+    "foto": {
+      "src": "img/deck-trapiche-1200.webp",
+      "alt": "Muelle techado del Trapiche sobre el mar, con mesas y la bahía y las montañas de fondo",
+      "largura": 1200,
+      "altura": 600
+    },
+    "fotoFachada": {
+      "src": "img/fachada-trapiche-1200.webp",
+      "alt": "Fachada azul del restaurante con el logo Trapiche das Ostras y la puerta de madera abierta al salón",
+      "largura": 1200,
+      "altura": 1500
+    }
+  },
   "servimos": {
     "titulo": "Qué servimos",
     "intro": "Ostras, pescados y mariscos, simples y frente al mar. Para precios y lo que hay en el día, consulta por WhatsApp.",

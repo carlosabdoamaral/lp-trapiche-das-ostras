@@ -401,6 +401,19 @@
         }
       }
     },
+    "ambiente": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rotulo", "titulo", "texto", "foto", "fotoFachada"],
+      "description": "Seção editorial do lugar (deck sobre o mar e fachada). Fotos publicadas pelo próprio negócio no Google Maps.",
+      "properties": {
+        "rotulo": { "$ref": "#/definitions/texto" },
+        "titulo": { "$ref": "#/definitions/texto" },
+        "texto": { "$ref": "#/definitions/texto" },
+        "foto": { "$ref": "#/definitions/foto" },
+        "fotoFachada": { "$ref": "#/definitions/foto" }
+      }
+    },
     "hero": {
       "type": "object",
       "additionalProperties": false,

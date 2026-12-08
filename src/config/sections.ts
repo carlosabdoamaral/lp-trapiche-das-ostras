@@ -6,6 +6,7 @@ import { faqVisiveis, festasVisiveis } from '../services/orari'
 import { citacoesAvulsas } from '../services/avaliacoes'
 import { gruposComConteudo } from '../services/servimos'
 import HeroSection from '../components/sections/HeroSection.vue'
+import AmbienteSection from '../components/sections/AmbienteSection.vue'
 import ServimosSection from '../components/sections/ServimosSection.vue'
 import AvaliacoesSection from '../components/sections/AvaliacoesSection.vue'
 import FestasSection from '../components/sections/FestasSection.vue'
@@ -28,6 +29,7 @@ export interface SectionEntry {
 // Ordem da home. Faixa, cabeçalho, rodapé e barra fixa ficam em App.vue.
 export const sections: SectionEntry[] = [
   { id: ANCORA_HERO, component: HeroSection, enabled: true, hasData: () => true },
+  { id: 'ambiente', component: AmbienteSection, enabled: true, hasData: (s) => !!s.ambiente },
   {
     id: 'destaques',
     component: ServimosSection,

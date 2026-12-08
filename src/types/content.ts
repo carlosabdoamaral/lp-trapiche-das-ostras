@@ -123,6 +123,7 @@ export interface SiteContent {
   horariosEspeciais?: HorarioEspecial[]
   faixa: ItemFaixa[]
   hero: { titulo: string; apoio: string; horarioCurto: string; microtexto: string; foto: Foto }
+  ambiente?: { rotulo: string; titulo: string; texto: string; foto: Foto; fotoFachada: Foto }
   servimos: { titulo: string; intro: string; microtexto: string; grupos: GrupoServimos[] }
   avaliacoes: { titulo: string; linkTexto: string; notas: Nota[]; citacoes: Citacao[] }
   eventos?: Eventos

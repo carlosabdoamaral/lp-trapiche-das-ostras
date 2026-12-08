@@ -99,6 +99,23 @@
       "altura": 1600
     }
   },
+  "ambiente": {
+    "rotulo": "Since 2007 · Ribeirão da Ilha",
+    "titulo": "Tables over the water, facing the bay",
+    "texto": "On the Trapiche deck, your table sits over the water, with the bay and the mountains beyond. A place to enjoy oysters at your own pace.",
+    "foto": {
+      "src": "img/deck-trapiche-1200.webp",
+      "alt": "Covered Trapiche deck over the sea, with tables and the bay and mountains in the background",
+      "largura": 1200,
+      "altura": 600
+    },
+    "fotoFachada": {
+      "src": "img/fachada-trapiche-1200.webp",
+      "alt": "Blue restaurant facade with the Trapiche das Ostras logo and the wooden door open to the dining room",
+      "largura": 1200,
+      "altura": 1500
+    }
+  },
   "servimos": {
     "titulo": "What we serve",
     "intro": "Oysters, fish and seafood, simple and by the sea. For prices and what's available that day, ask on WhatsApp.",

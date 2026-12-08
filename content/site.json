@@ -99,6 +99,23 @@
       "altura": 1600
     }
   },
+  "ambiente": {
+    "rotulo": "Desde 2007 · Ribeirão da Ilha",
+    "titulo": "Mesas sobre o mar, de frente para a baía",
+    "texto": "No deck do Trapiche, a mesa fica sobre a água, com a baía e as montanhas ao fundo. Um lugar para comer ostras sem pressa.",
+    "foto": {
+      "src": "img/deck-trapiche-1200.webp",
+      "alt": "Deck coberto do Trapiche sobre o mar, com mesas e a baía e as montanhas ao fundo",
+      "largura": 1200,
+      "altura": 600
+    },
+    "fotoFachada": {
+      "src": "img/fachada-trapiche-1200.webp",
+      "alt": "Fachada azul do restaurante com o logo Trapiche das Ostras e a porta de madeira aberta para o salão",
+      "largura": 1200,
+      "altura": 1500
+    }
+  },
   "servimos": {
     "titulo": "O que servimos",
     "intro": "Ostras, peixes e frutos do mar, simples e à beira-mar. Para preços e o que tem no dia, pergunte no WhatsApp.",

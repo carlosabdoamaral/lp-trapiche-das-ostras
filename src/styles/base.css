@@ -1626,6 +1626,103 @@ main:focus {
   color: var(--cor-primaria);
 }
 
+/* ---------- Acabamento editorial (referência: bistrô à beira-mar) ---------- */
+.secao {
+  padding-block: clamp(4.5rem, 2.5rem + 6vw, 8.5rem);
+}
+h3 {
+  font-weight: 500;
+}
+.titulo-secao {
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  max-width: 15em;
+}
+.titulo-secao::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-bottom: var(--espaco-md);
+  background: var(--cor-acento);
+}
+.sobretitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-md);
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cor-mare);
+}
+.sobretitulo::before {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  background: var(--cor-acento);
+}
+.sobretitulo + .titulo-secao::before {
+  content: none;
+}
+.btn {
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-width: 1px;
+  border-radius: 2px;
+}
+
+/* O lugar */
+.ambiente {
+  padding-bottom: 0;
+}
+.ambiente__grade {
+  display: grid;
+  gap: var(--espaco-xl);
+}
+.ambiente__paragrafo {
+  margin-top: var(--espaco-lg);
+  font-size: var(--texto-lg);
+  line-height: 1.7;
+  color: var(--cor-texto-suave);
+}
+.ambiente__fachada img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.ambiente__deck {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+.ambiente__deck img {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 45vw, 44rem);
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+@media (min-width: 56.25rem) {
+  .ambiente__grade {
+    grid-template-columns: 5fr 1fr 5fr;
+    align-items: center;
+  }
+  .ambiente__texto {
+    grid-column: 1;
+  }
+  .ambiente__fachada {
+    grid-column: 3;
+    margin-bottom: calc(clamp(3rem, 2rem + 4vw, 6rem) * -2);
+    position: relative;
+    z-index: 1;
+  }
+}
+
 /* ---------- Cores forçadas (diretrizes 5.15) ---------- */
 @media (forced-colors: active) {
   .btn,
