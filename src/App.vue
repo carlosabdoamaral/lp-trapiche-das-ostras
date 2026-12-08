@@ -16,6 +16,7 @@ import FooterSection from './components/sections/FooterSection.vue'
 import CookieBanner from './components/ui/CookieBanner.vue'
 import StickyCta from './components/ui/StickyCta.vue'
 import { initAnalytics } from './services/analytics'
+import { iniciarRevelar } from './services/revelar'
 import { hojeNoFuso } from './services/orari'
 import { contentStore } from './stores/content.store'
 import { uiStore } from './stores/ui.store'
@@ -40,6 +41,7 @@ class App extends Vue {
   mounted() {
     uiStore.setHoje(hojeNoFuso(new Date()))
     initAnalytics()
+    this.$nextTick(() => requestAnimationFrame(iniciarRevelar))
   }
 }
 export default toNative(App)
