@@ -8,46 +8,32 @@
 
 /* ---------- Fontes auto-hospedadas (public/fonts, SIL OFL) ---------- */
 @font-face {
-  font-family: 'Alegreya';
+  font-family: 'Cormorant Garamond';
   font-style: normal;
-  font-weight: 800;
+  font-weight: 300;
   font-display: swap;
-  src: url('/fonts/alegreya-800-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/cormorant-garamond-latin-300-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Alegreya';
-  font-style: normal;
-  font-weight: 800;
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300;
   font-display: swap;
-  src: url('/fonts/alegreya-800-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
+  src: url('/fonts/cormorant-garamond-latin-300-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Alegreya';
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/alegreya-italic-500-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Alegreya';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/alegreya-italic-500-latin-ext.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
+  src: url('/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Jost';
@@ -675,11 +661,10 @@ main:focus {
   }
 }
 
-/* ---------- Hero (6.2, linha 2) ---------- */
+/* ---------- Hero: foto em tela cheia, texto em camada (referência editorial) ---------- */
 .hero {
   position: relative;
-  padding-top: var(--espaco-md);
-  padding-bottom: var(--espaco-secao);
+  padding-bottom: var(--espaco-xl);
   overflow: clip;
 }
 .hero__grade {
@@ -687,95 +672,91 @@ main:focus {
   grid-template-areas:
     'midia'
     'acoes';
-  row-gap: var(--espaco-md);
+  row-gap: var(--espaco-lg);
 }
-/* Celular: texto em camada sobre a foto, com véu azul-escuro */
-.hero__texto {
-  grid-area: midia;
-  align-self: end;
-  position: relative;
-  z-index: 1;
-  padding-bottom: var(--espaco-lg);
-  color: var(--cor-sobre-escuro);
-  text-shadow: 0 1px 12px rgba(8, 26, 48, 0.55);
-}
-.hero__texto .hero__titulo,
-.hero__texto .prova--hero {
-  color: inherit;
-}
-.hero__texto .prova__nota,
-.hero__texto .estrelas {
-  color: var(--cor-acento);
-}
-.hero__titulo {
-  font-size: var(--texto-hero);
-  max-width: 14em;
-}
-.hero__apoio {
-  margin-top: var(--espaco-sm);
-  font-family: var(--fonte-titulos);
-  font-style: italic;
-  font-weight: var(--peso-destaque);
-  font-size: var(--texto-destaque);
-  line-height: var(--altura-linha-destaque);
-}
-.prova {
-  font-size: var(--texto-sm);
-}
-.prova--hero {
-  margin-top: var(--espaco-sm);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--espaco-sm);
-  color: var(--cor-texto);
-  font-weight: 500;
-}
-.prova__nota {
-  font-family: var(--fonte-titulos);
-  font-weight: var(--peso-titulo);
-  font-size: var(--texto-lg);
-  line-height: 1;
-  color: var(--cor-primaria);
-}
-.hero__horario {
-  margin-top: var(--espaco-xs);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.4;
-}
-.hero__acoes {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-.hero__micro {
-  margin-bottom: var(--espaco-sm);
-}
-/* Foto do prato em destaque: no celular ocupa a largura toda, com o texto por cima */
 .hero__foto {
   grid-area: midia;
   position: relative;
-  margin-inline: calc(var(--espaco-gutter) * -1);
-  margin-top: calc(var(--espaco-md) * -1);
+  margin: 0 calc(50% - 50vw);
+}
+.hero__foto img {
+  display: block;
+  width: 100%;
+  height: 82svh;
+  min-height: 30rem;
+  object-fit: cover;
+  object-position: 50% 62%;
 }
 .hero__foto::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, rgba(8, 26, 48, 0.7) 0%, rgba(8, 26, 48, 0) 55%),
+    linear-gradient(to top, rgba(8, 26, 48, 0.82) 0%, rgba(8, 26, 48, 0) 60%),
     rgba(8, 26, 48, 0.3);
   pointer-events: none;
 }
+.hero__texto {
+  grid-area: midia;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  padding-bottom: var(--espaco-xl);
+  color: var(--cor-sobre-escuro);
+}
+.hero__titulo {
+  font-size: var(--texto-hero);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  max-width: 11em;
+  color: inherit;
+}
+.hero__apoio {
+  margin-top: var(--espaco-sm);
+  font-family: var(--fonte-titulos);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.2;
+}
+.prova {
+  font-size: var(--texto-sm);
+}
+.prova--hero {
+  margin-top: var(--espaco-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--espaco-sm);
+  font-weight: 500;
+  color: inherit;
+}
+.prova__nota {
+  font-family: var(--fonte-titulos);
+  font-weight: 500;
+  font-size: var(--texto-lg);
+  line-height: 1;
+  color: var(--cor-primaria);
+}
+.hero__texto .prova__nota,
+.hero__texto .estrelas {
+  color: var(--cor-acento);
+}
+.hero__horario {
+  margin-top: var(--espaco-xs);
+  font-size: var(--texto-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-sobre-escuro-suave);
+}
 .hero__acoes {
   grid-area: acoes;
+  display: grid;
+  grid-template-columns: 1fr;
 }
-.hero__foto img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  max-height: 72vh;
-  object-fit: cover;
-  object-position: 50% 60%;
+.hero__micro {
+  margin-bottom: var(--espaco-sm);
 }
 @media (min-width: 37.5rem) {
   .hero__acoes {
@@ -794,50 +775,55 @@ main:focus {
   }
   .hero__micro {
     grid-area: micro;
-    margin-bottom: 0;
+    margin: var(--espaco-xs) 0 0;
   }
 }
+/* Computador: botões também sobre a foto */
 @media (min-width: 56.25rem) {
   .hero {
-    padding-top: var(--espaco-xl);
+    padding-bottom: 0;
   }
   .hero__grade {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      'texto midia'
-      'acoes midia';
-    align-content: center;
-    column-gap: var(--espaco-xxl);
-    row-gap: var(--espaco-lg);
-  }
-  .hero__texto {
-    grid-area: texto;
-    padding-bottom: 0;
-    color: var(--cor-texto);
-    text-shadow: none;
-  }
-  .hero__texto .prova__nota,
-  .hero__texto .estrelas {
-    color: var(--cor-primaria);
-  }
-  .hero__acoes {
-    align-self: start;
+    grid-template-areas: none;
+    grid-template-rows: 1fr auto;
+    row-gap: 0;
   }
   .hero__foto {
-    margin: 0;
-    align-self: center;
-  }
-  .hero__foto::after {
-    content: none;
+    grid-area: 1 / 1 / 3 / 2;
   }
   .hero__foto img {
-    aspect-ratio: 4 / 5;
-    max-height: 82vh;
-    border-radius: 20px;
-    box-shadow: var(--sombra-foto);
+    height: calc(100svh - 7rem);
+    min-height: 36rem;
+    object-position: 50% 42%;
   }
-  .hero__corpo {
-    margin-top: var(--espaco-md);
+  .hero__foto::after {
+    background:
+      linear-gradient(to right, rgba(8, 26, 48, 0.75) 0%, rgba(8, 26, 48, 0) 65%),
+      rgba(8, 26, 48, 0.3);
+  }
+  .hero__texto {
+    grid-area: 1 / 1 / 2 / 2;
+    padding-bottom: var(--espaco-lg);
+  }
+  .hero__acoes {
+    grid-area: 2 / 1 / 3 / 2;
+    position: relative;
+    z-index: 1;
+    padding-bottom: var(--espaco-xxl);
+  }
+  .hero__acoes .btn--primario {
+    background: var(--cor-fundo);
+    color: var(--cor-primaria);
+  }
+  .hero__acoes .btn--secundario {
+    color: var(--cor-sobre-escuro);
+    border-color: var(--cor-sobre-escuro);
+  }
+  .hero__acoes .btn--secundario:hover {
+    background: rgba(247, 241, 230, 0.12);
+  }
+  .hero__micro {
+    color: var(--cor-sobre-escuro-suave);
   }
 }
 
@@ -905,41 +891,40 @@ main:focus {
 .servimos__grupo--texto .titulo-grupo {
   margin-bottom: var(--espaco-md);
 }
+/* Pratos: faixa horizontal com rolagem por encaixe (referência editorial) */
 .pratos {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--espaco-sm);
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: var(--espaco-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  margin-inline: calc(50% - 50vw);
+  padding: var(--espaco-xs) max(var(--espaco-gutter), calc(50vw - 37.5rem)) var(--espaco-md);
+  scroll-padding-inline: max(var(--espaco-gutter), calc(50vw - 37.5rem));
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-acento) transparent;
+}
+.pratos > li {
+  scroll-snap-align: start;
 }
 .prato img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
 }
-.pratos > li:first-child {
-  grid-column: 1 / -1;
-}
-.pratos > li:first-child img {
-  aspect-ratio: 1 / 1;
+@media (min-width: 37.5rem) {
+  .pratos {
+    grid-auto-columns: 42%;
+  }
 }
 @media (min-width: 56.25rem) {
   .pratos {
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: calc((min(75rem, 100vw - 2 * var(--espaco-gutter)) - 2 * var(--espaco-md)) / 3.3);
     gap: var(--espaco-md);
-  }
-  .pratos > li:first-child {
-    grid-column: 1 / 3;
-    grid-row: 1 / 3;
-  }
-  .pratos > li:first-child img {
-    aspect-ratio: 4 / 5;
-  }
-  .pratos {
-    max-width: 64rem;
-    margin-inline: auto;
-    align-items: start;
   }
 }
 .prato--peixe-grelhado img {
@@ -950,8 +935,10 @@ main:focus {
 }
 .prato figcaption {
   margin-top: var(--espaco-sm);
-  font-size: var(--texto-sm);
-  font-weight: var(--peso-corpo-forte);
+  font-family: var(--fonte-titulos);
+  font-weight: 400;
+  font-size: var(--texto-xl);
+  line-height: 1.15;
   color: var(--cor-sobre-escuro);
 }
 .servimos__tambem {
@@ -965,15 +952,6 @@ main:focus {
 .servimos__acao .prova {
   margin-top: var(--espaco-xs);
   color: var(--cor-sobre-escuro-suave);
-}
-@media (max-width: 21.24rem) {
-  .pratos {
-    grid-template-columns: 1fr;
-  }
-  .prato {
-    max-width: 240px;
-    margin-inline: auto;
-  }
 }
 @media (min-width: 56.25rem) {
   .servimos__grupo--lista {
